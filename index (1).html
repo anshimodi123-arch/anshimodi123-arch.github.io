@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What we carry</title>
+<meta name="claude:search" content="A personal archive website about grief and belief. It opens with two questions about what happens after someone dies and what people carry forward, then holds a writer's story about their father, interview slots, a four-year plan, and the ground rules for interviewing. Quiet editorial look in blue-grey with a warm lamp accent, light and dark themes. Similar to an oral history project or memorial archive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
+<style>
+/* Layout: one quiet column. A hero of two large questions, then a story, an archive of interview slots, a four-year path, and ground rules. */
+:root {
+  --bg: #F1F3F4;
+  --surface: #E6EBED;
+  --fg: #14212B;
+  --muted: #52636F;
+  --line: #C9D2D7;
+  --accent: #2B5878;
+  --glow: #B8702A;
+  --halo: rgba(184, 112, 42, 0.13);
+  --fill: rgba(184, 112, 42, 0.16);
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E171E;
+    --surface: #16222B;
+    --fg: #E7EDF0;
+    --muted: #9AAAB5;
+    --line: #2A3A45;
+    --accent: #8CB9D8;
+    --glow: #E0A15F;
+    --halo: rgba(224, 161, 95, 0.12);
+    --fill: rgba(224, 161, 95, 0.17);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E171E;
+  --surface: #16222B;
+  --fg: #E7EDF0;
+  --muted: #9AAAB5;
+  --line: #2A3A45;
+  --accent: #8CB9D8;
+  --glow: #E0A15F;
+  --halo: rgba(224, 161, 95, 0.12);
+  --fill: rgba(224, 161, 95, 0.17);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+.wrap {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fill {
+  background: var(--fill);
+  border-bottom: 1px dashed var(--glow);
+  padding: 0 0.2em;
+  border-radius: 2px;
+}
+
+/* Hero */
+.hero {
+  background: radial-gradient(60rem 28rem at 88% -8%, var(--halo), transparent 62%), var(--bg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+  border-bottom: 1px solid var(--line);
+}
+.nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; justify-content: space-between; align-items: baseline; padding-bottom: clamp(3rem, 9vw, 6.5rem); }
+.nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+.nav a:hover { color: var(--fg); text-decoration: underline; }
+.mark { font-family: var(--display); font-size: 1.25rem; font-style: italic; color: var(--fg); }
+h1 { font-size: clamp(3rem, 10vw, 6.25rem); font-weight: 300; letter-spacing: -0.02em; margin: 0.9rem 0 clamp(2rem, 5vw, 3.5rem); }
+.questions { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); max-width: 46rem; }
+.q { display: grid; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.q p { font-family: var(--display); font-style: italic; font-weight: 300; font-size: clamp(1.5rem, 4.2vw, 2.4rem); line-height: 1.2; text-wrap: balance; }
+.intro { max-width: 36rem; margin-top: clamp(2rem, 5vw, 3rem); color: var(--fg); }
+.intro .fill { white-space: normal; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 500; font-size: 0.97rem;
+  padding: 0.7rem 1.15rem; border-radius: 3px; border: 1px solid var(--accent);
+}
+.btn.primary { background: var(--accent); color: var(--bg); }
+.btn.ghost { color: var(--accent); }
+.btn:hover { text-decoration: underline; }
+
+/* Sections */
+section { padding-block: clamp(3rem, 8vw, 5.5rem); border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem 4rem; }
+@media (min-width: 52rem) { .cols { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+h2 { font-size: clamp(1.9rem, 4.6vw, 2.9rem); margin-top: 0.6rem; }
+.lede { color: var(--muted); margin-top: 1rem; max-width: 30rem; }
+.stack { display: grid; gap: 1.15rem; max-width: 38rem; min-width: 0; }
+.chip {
+  display: inline-block; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.2rem 0.55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); white-space: nowrap;
+}
+.chip.now { border-color: var(--glow); color: var(--fg); background: var(--fill); }
+.prompts { background: var(--surface); padding: 1.25rem 1.4rem; border-radius: 4px; display: grid; gap: 0.75rem; }
+.prompts ul { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.45rem; }
+.prompts li::marker { color: var(--glow); }
+
+/* Archive */
+.head-row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: end; margin-bottom: 2.25rem; }
+.count { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); display: grid; gap: 0.4rem; min-width: 12rem; }
+.meter { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0%; background: var(--glow); }
+.slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 1rem; }
+.slot { border: 1px dashed var(--line); border-radius: 4px; padding: 1.25rem; display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.slot header { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.slot h3 { font-size: 1.35rem; }
+.qa { display: grid; gap: 0.2rem; }
+.qa .label { font-size: 0.68rem; }
+.qa .blank { color: var(--muted); font-style: italic; font-size: 0.97rem; }
+
+/* Growth */
+.years { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0; border-top: 1px solid var(--fg); margin-top: 2.25rem; }
+.year { padding: 1.25rem 1.25rem 0.5rem 0; display: grid; gap: 0.6rem; align-content: start; min-width: 0; }
+@media (min-width: 52rem) { .year + .year { padding-left: 1.25rem; border-left: 1px solid var(--line); } }
+.year h3 { font-size: 1.5rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.year p { color: var(--muted); font-size: 0.99rem; }
+
+/* Practice */
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 42rem; }
+.rules li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.rules li:last-child { border-bottom: 1px solid var(--line); }
+.rules strong { font-family: var(--display); font-weight: 400; font-size: 1.2rem; line-height: 1.25; }
+@media (max-width: 34rem) { .rules li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; } }
+
+footer { padding-block: 2.5rem 3.5rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; }
+.edit-note { max-width: 38rem; font-size: 0.95rem; color: var(--muted); }
+
+body { margin: 0; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Sections">
+      <span class="mark">What we carry</span>
+      <ul>
+        <li><a href="#story">My dad</a></li>
+        <li><a href="#archive">Archive</a></li>
+        <li><a href="#growth">Four years</a></li>
+        <li><a href="#practice">How I interview</a></li>
+      </ul>
+    </nav>
+
+    <p class="label">An archive in progress · Started December 2026</p>
+    <h1>What we carry</h1>
+
+    <div class="questions">
+      <div class="q">
+        <span class="label">Question one</span>
+        <p>What do you believe happens after someone dies?</p>
+      </div>
+      <div class="q">
+        <span class="label">Question two</span>
+        <p>What do you carry forward from the person you lost?</p>
+      </div>
+    </div>
+
+    <p class="intro">I'm Anshi Modi, a first-year student at Florida State University. My dad died, and I keep wondering where he went. I can't answer that. I can ask other people how they live with the same question, and write down what they tell me.</p>
+
+    <div class="actions">
+      <a class="btn primary" href="#story">Read my dad's story</a>
+      <a class="btn ghost" href="#archive">See the archive</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="story">
+    <div class="wrap cols">
+      <div>
+        <p class="label">The first piece</p>
+        <h2>Starting with my dad</h2>
+        <p class="lede">Every interview here begins from the same two questions. I answer them first.</p>
+      </div>
+      <div class="stack">
+        <p><span class="chip now">Draft in progress</span></p>
+        <p>My dad, Jignesh Modi, grew up in Ahmedabad, India. After college, his parents and his brother moved to the United States, and he stayed behind to pursue the business he had gone into. He lived alone. Most days he ate out, too tired to cook after working out late. His work took him across Europe, so he was always flying and always eating out, and the cold winters there wore on him.</p>
+        <p>Then he met my mom, and the two of them moved to the United States too. He worked long hours. Most nights he ate after 3 a.m., had two beers, and went to sleep around 6. He woke up around noon and did it all over again. I grew up in that rhythm, playing on the floor of our gas station while he worked. When I started middle school and our life settled down, his schedule stayed the same.</p>
+        <p>In 2018, a doctor first told us he had a fatty liver. He didn't take it seriously, and over the years it got worse. In 2025 he started going into the hospital many times a year. One of those admissions was for vertigo, and that is when we first understood how bad things were getting.</p>
+        <p>In August 2026 he decided to go to India for a second opinion on a liver transplant. The doctors here had told us he still had time to think it over, but he wanted to hear it from doctors there. While he was in India, food gave him an infection. He was hospitalized, and it became serious. When a small window opened to move him, we took the risk and flew him back to the United States by air ambulance. He left the hospital in India in an ambulance, and when the plane landed, an ambulance took him directly from it.</p>
+        <p>Here, his condition got worse. His kidneys failed, and then one organ after another began to fail. Then the doctor told us it was time to make the decision. My heart dropped. At first I didn't want to believe him. I disagreed and told him to wait. Then my dad started suffering, and we made the decision.</p>
+        <p>I can't know for certain, but I am Hindu, and I believe my dad went to Vishnu Lok. In Hindu tradition, Vishnu Lok, also called Vaikuntha, is the realm of Lord Vishnu, a place of peace beyond suffering. Hindus hold different beliefs about what happens to the soul after death, including rebirth, and this is the one I hold for him.</p>
+        <p><span class="fill">[Optional: one thing you carry from him.]</span></p>
+        <div class="prompts">
+          <p class="label">Prompts to write from, delete when the piece is done</p>
+          <ul>
+            <li>What was he like on an ordinary Tuesday?</li>
+            <li>What did you believe about death before he died, and what do you believe now?</li>
+            <li>What is one thing of his that you still do, say or keep?</li>
+            <li>Where do you think he went, and how sure are you?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="archive">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <p class="label">The archive</p>
+          <h2>Conversations</h2>
+          <p class="lede">Each entry holds one person's answer to both questions, in their words, by phone or video.</p>
+        </div>
+        <div class="count" aria-label="Year one progress">
+          <span>Year 1 goal: <span class="fill">0</span> of 5 published</span>
+          <div class="meter" role="presentation"><span style="width:0%"></span></div>
+        </div>
+      </div>
+
+      <div class="slots">
+        <article class="slot">
+          <header><h3>Interview 1</h3><span class="chip">Planned</span></header>
+          <p class="label">A family member</p>
+          <div class="qa"><span class="label">What happens after death</span><span class="blank">Not yet recorded</span></div>
+          <div class="qa"><span class="label">What they carry forward</span><span class="blank">Not yet recorded</span></div>
+        </article>
+        <article class="slot">
+          <header><h3>Interview 2</h3><span class="chip">Planned</span></header>
+          <p class="label">A friend who has lost someone</p>
+          <div class="qa"><span class="label">What happens after death</span><span class="blank">Not yet recorded</span></div>
+          <div class="qa"><span class="label">What they carry forward</span><span class="blank">Not yet recorded</span></div>
+        </article>
+        <article class="slot">
+          <header><h3>Interview 3</h3><span class="chip">Planned</span></header>
+          <p class="label">A faith leader</p>
+          <div class="qa"><span class="label">What happens after death</span><span class="blank">Not yet recorded</span></div>
+          <div class="qa"><span class="label">What they carry forward</span><span class="blank">Not yet recorded</span></div>
+        </article>
+        <article class="slot">
+          <header><h3>Interview 4</h3><span class="chip">Planned</span></header>
+          <p class="label">Someone from a different tradition than mine</p>
+          <div class="qa"><span class="label">What happens after death</span><span class="blank">Not yet recorded</span></div>
+          <div class="qa"><span class="label">What they carry forward</span><span class="blank">Not yet recorded</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="growth">
+    <div class="wrap">
+      <p class="label">The plan</p>
+      <h2>How this grows over four years</h2>
+      <p class="lede">The archive starts small and gets more careful each year.</p>
+
+      <div class="years">
+        <div class="year">
+          <h3>Year 1 <span class="chip now">Now</span></h3>
+          <p>Write my dad's piece. Interview three to five people I already know. Set up this site and keep it updated.</p>
+        </div>
+        <div class="year">
+          <h3>Year 2</h3>
+          <p>Reach fifteen to twenty interviews across different traditions and backgrounds. Write short reflections on the patterns I see.</p>
+        </div>
+        <div class="year">
+          <h3>Year 3</h3>
+          <p>Work with a professor on a small qualitative study of how beliefs about death shape grief. Present a poster at a student research event.</p>
+        </div>
+        <div class="year">
+          <h3>Year 4</h3>
+          <p>Bring the work together in a written summary of what the interviews showed and what I learned from doing them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice">
+    <div class="wrap cols">
+      <div>
+        <p class="label">Ground rules</p>
+        <h2>How I interview</h2>
+        <p class="lede">People are trusting me with a loss. These rules apply to every entry.</p>
+      </div>
+      <ul class="rules">
+        <li><strong>Consent first</strong><span>I get written consent before I record or publish anything.</span></li>
+        <li><strong>Your name, your choice</strong><span>Anyone can appear with a full name, a first name, initials, or no name.</span></li>
+        <li><strong>Take it back</strong><span>Anyone can ask me to change or remove their entry at any time.</span></li>
+        <li><strong>No ranking</strong><span>I record what people believe. I don't correct it, compare it or grade it.</span></li>
+        <li><strong>Adults only</strong><span>I interview adults. Interviews happen by phone or video.</span></li>
+        <li><strong>Not a counselor</strong><span>If someone needs support, I point them to a counselor or a crisis line. In the US, that is 988 by call or text.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="share">
+    <div class="wrap cols">
+      <div>
+        <p class="label">Take part</p>
+        <h2>Share what you carry</h2>
+      </div>
+      <div class="stack">
+        <p>If you've lost someone and would like to answer the two questions, write to me. We can talk for about thirty minutes, and you decide what gets published.</p>
+        <p>Email: modianshi@yahoo.com</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="label">What we carry · Started December 2026</span>
+    <p class="edit-note">Highlighted text is a placeholder. Replace each one with your own words before sharing this page.</p>
+  </div>
+</footer>
+
+</body>
+</html>
